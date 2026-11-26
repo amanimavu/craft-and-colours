@@ -1,6 +1,6 @@
 # Craft & Colours CMS content guide
 
-How to manage products, workshops, journal posts, settings and users in WordPress.
+How to manage products, orders, workshops, journal posts, settings and users in WordPress.
 
 ## Before you start
 
@@ -219,9 +219,98 @@ Past sessions move to the past section of the Workshops page after a rebuild. Le
 ### See who has booked
 
 - **Free sessions:** open the session and look at the **RSVPs** box on the right. Click **Download CSV** for a spreadsheet.
-- **Paid sessions:** go to **WooCommerce → Orders** and look for orders containing the ticket.
+- **Paid sessions:** go to **WooCommerce → Orders** and look for orders containing the ticket. See [Orders](#orders).
 
 The storefront ignores repeat RSVPs from the same email address. WordPress has no button for removing an RSVP, so ask your developer if you need one deleted.
+
+## Orders
+
+Every order is placed with **Order now, pay on confirmation**. Nothing is charged online. The customer places the order, then messages the shop on WhatsApp to pay by M-Pesa or card. You confirm the payment, update the order and send it out. Only Administrators and Shop Managers can see orders.
+
+### How an order moves
+
+| Status          | What it means                                                         | What you do                                              |
+| --------------- | --------------------------------------------------------------------- | -------------------------------------------------------- |
+| On hold         | Placed and waiting for payment. Its items and workshop seats are reserved | Wait for the customer's WhatsApp message, then send payment details |
+| Processing      | Paid                                                                  | Pack and send it, or confirm the workshop booking        |
+| Completed       | Delivered, collected, or the workshop has taken place                 | Nothing. This is the final status                        |
+| Cancelled       | Not going ahead. Its items and seats go back into stock               | Let the customer know on WhatsApp                         |
+| Refunded        | The money has been returned                                           | Nothing                                                  |
+| Pending payment | Checkout was not finished                                             | Nothing. WooCommerce cancels these on its own            |
+
+### Find an order
+
+1. Go to **WooCommerce → Orders**. The newest orders are at the top.
+2. Use the status links above the list, such as **On hold**, to see only those orders.
+3. Search by order number, customer name, email or phone number.
+4. Click an order to open it.
+
+The customer's WhatsApp message includes the order number and total, for example "I've just placed order #1052 (KSh 3,200). How do I pay?".
+
+An open order shows the items, the delivery address and phone number, the delivery method and any note the customer left. The free craft gift is listed as its own line marked **Free gift**.
+
+### Take payment
+
+1. When the customer messages you, open their order and check the items, total and delivery address.
+2. If the delivery is outside Nairobi, the courier shows as KES 0 with "cost confirmed on WhatsApp". Agree the courier cost with the customer and add it to the order first. See [Change an order](#change-an-order).
+3. Send the M-Pesa or card payment details and the total on WhatsApp.
+4. When the money arrives, check it in M-Pesa or your bank account.
+5. In the order, set **Status** to **Processing** and click **Update**. The customer receives an email saying the order is being prepared.
+6. Add a **Private note** with the payment reference, for example "Paid by M-Pesa, QW12ABC345". Anyone checking the order later can see how it was paid.
+
+### Send and complete an order
+
+1. Pack the items, including the free gift if the order has one.
+2. Send it by courier, or hand it over if the customer collects it.
+3. To share tracking details, add a note and choose **Note to customer**. The customer receives it by email.
+4. Set **Status** to **Completed** and click **Update**. The customer receives an email saying the order is complete.
+
+**Workshop tickets:** an order for a paid session contains its ticket. Mark it **Processing** once paid, and **Completed** after the session. The seat is reserved as soon as the order is placed.
+
+### Change an order
+
+You can only change the items while the order is **On hold**.
+
+1. Open the order.
+2. Use **Add item(s)**, **Add fee** or **Add shipping**, or change a quantity. Use **Add shipping** for a courier cost, with the amount you agreed.
+3. Click **Recalculate**, then **Update**.
+
+WooCommerce adjusts stock for the items you change. It does not add or remove the free gift, so do that yourself if the new total crosses KES 5,000. Tell the customer the new total before they pay.
+
+To change an order that is already **Processing**, set it back to **On hold** first.
+
+### Cancel an unpaid order
+
+**On hold** orders never expire. Their items and seats stay reserved until you act, so other customers cannot buy them.
+
+If a customer has not paid within the time you agreed, for example two days:
+
+1. Set **Status** to **Cancelled** and click **Update**. The items and seats go back into stock.
+2. Message the customer on WhatsApp to let them know.
+
+### Refund an order
+
+1. Open the order and click **Refund**.
+2. Enter the quantity of each item being refunded, or type an amount.
+3. Tick **Restock refunded items** if the items are going back on the shelf.
+4. Click **Refund KSh … manually**. This only records the refund in WordPress.
+5. Send the money back yourself by M-Pesa or bank transfer.
+
+A full refund sets the order to **Refunded**, and the customer receives an email.
+
+### Order emails
+
+| Email            | Sent to  | When                                                                                     |
+| ---------------- | -------- | ---------------------------------------------------------------------------------------- |
+| New order        | The shop | An order is placed                                                                       |
+| Order on-hold    | Customer | An order is placed. It includes payment instructions and a "Message us on WhatsApp to pay" button |
+| Processing order | Customer | You set the order to **Processing**                                                     |
+| Completed order  | Customer | You set the order to **Completed**                                                      |
+| Refunded order   | Customer | You refund the order                                                                     |
+| Customer note    | Customer | You add a **Note to customer**                                                           |
+| Cancelled order  | The shop | You cancel the order                                                                     |
+
+Change the email wording under **WooCommerce → Settings → Emails**. Change the payment instructions under **WooCommerce → Settings → Payments → Order now, pay on confirmation → Email instructions**.
 
 ## Journal posts
 
@@ -379,6 +468,8 @@ Never share a login or send a password by chat or email. Remove accounts on the 
 | A workshop is missing                         | Check that it is published and has a **Starts** date                                                                                                                                                  |
 | A free workshop shows as fully booked         | Check that **Capacity** is above 0 and above the number of RSVPs                                                                                                                                      |
 | A ticket is missing from the **Ticket product** list | Check that the ticket is ticked **Virtual** and is published                                                                                                                                  |
+| A customer has paid but I cannot find the order | Search **WooCommerce → Orders** by their phone number or email. If nothing comes up, they did not finish checkout, so ask them to order again |
+| An item shows as out of stock, but it is on the shelf | Unpaid **On hold** orders may be holding it. Cancel any that will not be paid, or correct the stock quantity |
 | Customers see "No delivery options are available" | Check that a shipping zone under **WooCommerce → Settings → Shipping** covers their address                                                                                                       |
 | Emails are not arriving                       | Send a test from **WP Mail SMTP → Tools → Email Test**, and check the spam folder                                                                                                                     |
 | A shared link shows an old image              | Social apps store previews for a while. Facebook's Sharing Debugger can refresh it, and WhatsApp may take longer                                                                                      |
