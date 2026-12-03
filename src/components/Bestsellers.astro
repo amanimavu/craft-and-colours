@@ -2,6 +2,7 @@
 import Icon from "./ui/Icon.astro";
 import Badge from "./ui/Badge.astro";
 import CmsImage from "./ui/CmsImage.astro";
+import ChristmasOrnaments from "./ChristmasOrnaments.astro";
 import { formatCardPrice } from "../lib/format";
 import type { Product } from "../lib/types";
 
@@ -24,7 +25,8 @@ const threshold = new Intl.NumberFormat("en-KE", {
         aria-hidden="true"
     >
     </div>
-    <div class="container-page">
+    <ChristmasOrnaments overlay={2} />
+    <div class="container-page relative z-10">
         <div
             class="flex flex-col gap-4 sm:gap-6 md:flex-row md:items-end md:justify-between"
         >

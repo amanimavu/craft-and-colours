@@ -2,10 +2,13 @@
 import { getImage } from "astro:assets";
 import Icon from "./ui/Icon.astro";
 import { getCategories } from "../lib/woocommerce";
+import { isChristmasSeason } from "../lib/season";
 
 import brandWide from "../assets/images/landing-page-hero-image.png";
 import brandLandscape from "../assets/images/hero-carousel/landing-page-hero-image_3_to_2.png";
 import brandPortrait from "../assets/images/hero-carousel/landing-page-hero-image_9_to_16.png";
+import christmasLandscape from "../assets/images/christmas/hero-3x2.png";
+import christmasPortrait from "../assets/images/christmas/hero-9x16.png";
 import yarnLandscape from "../assets/images/hero-carousel/colourful-yarn-and-crochet-flat-lay-3_to_2.png";
 import yarnPortrait from "../assets/images/hero-carousel/colourful-yarn-and-crochet-flat-lay-9_to_16.png";
 import hooksLandscape from "../assets/images/hero-carousel/colorful-crochet-supplies-on-blue-3_to_2.png";
@@ -27,6 +30,15 @@ interface Slide {
     landscape: ImageMetadata;
     /** Optional wider crop for desktop. */
     wide?: ImageMetadata;
+    /** December-only artwork for the same slide (this theme swaps the image,
+     * not just the copy). */
+    christmas?: {
+        /** 9:16 crop, phones. */
+        portrait: ImageMetadata;
+        /** 3:2 crop, tablets/desktop. */
+        landscape: ImageMetadata;
+        alt: string;
+    };
     /** Slides without copy show the image alone (the brand collage). */
     copy?: {
         eyebrow: string;
@@ -51,6 +63,11 @@ const slides: Slide[] = [
         portrait: brandPortrait,
         landscape: brandLandscape,
         wide: brandWide,
+        christmas: {
+            portrait: christmasPortrait,
+            landscape: christmasLandscape,
+            alt: "Merry Craftmas spelled out in yarn, felt, buttons and painted wood, surrounded by wrapped gifts, tinsel, holly and craft supplies",
+        },
     },
     {
         name: "Yarn",
@@ -152,8 +169,21 @@ const widthsUpTo = (image: ImageMetadata, widths: number[]) => [
     image.width,
 ];
 
+type RenderedPicture = {
+    className: string;
+    portrait: Awaited<ReturnType<typeof getImage>>;
+    landscape: Awaited<ReturnType<typeof getImage>>;
+    wide?: Awaited<ReturnType<typeof getImage>>;
+    alt: string;
+    eager: boolean;
+};
+
+// Baked in at build time; the page also flips `data-season` before paint, so
+// both pictures stay in the HTML and CSS decides which one shows.
+const christmasSeason = isChristmasSeason();
+
 const rendered = await Promise.all(
-    slides.map(async (slide) => {
+    slides.map(async (slide, index) => {
         const [portrait, landscape, wide] = await Promise.all([
             getImage({
                 src: slide.portrait,
@@ -170,11 +200,49 @@ const rendered = await Promise.all(
                   })
                 : undefined,
         ]);
+
+        const pictures: RenderedPicture[] = [
+            {
+                // Only swap this slide's artwork when a December version exists.
+                className: slide.christmas ? "christmas-off" : "",
+                portrait,
+                landscape,
+                wide,
+                alt: slide.alt,
+                // Hidden in December, so don't preload it then.
+                eager: index === 0 && !christmasSeason,
+            },
+        ];
+
+        if (slide.christmas) {
+            const [christmasPortraitRendered, christmasLandscapeRendered] =
+                await Promise.all([
+                    getImage({
+                        src: slide.christmas.portrait,
+                        widths: widthsUpTo(slide.christmas.portrait, [
+                            480, 720,
+                        ]),
+                    }),
+                    getImage({
+                        src: slide.christmas.landscape,
+                        widths: widthsUpTo(slide.christmas.landscape, [
+                            768, 1152,
+                        ]),
+                    }),
+                ]);
+
+            pictures.push({
+                className: "christmas-only",
+                portrait: christmasPortraitRendered,
+                landscape: christmasLandscapeRendered,
+                alt: slide.christmas.alt,
+                eager: index === 0 && christmasSeason,
+            });
+        }
+
         return {
             ...slide,
-            portrait,
-            landscape,
-            wide,
+            pictures,
             href: slide.copy ? categoryHref(slide.copy.categories) : undefined,
         };
     }),
@@ -200,32 +268,34 @@ const rendered = await Promise.all(
                 aria-label={`${index + 1} of ${rendered.length}: ${slide.name}`}
                 data-slide
             >
-                <picture class="block h-full w-full">
-                    <source
-                        media={PORTRAIT_MEDIA}
-                        srcset={slide.portrait.srcSet.attribute}
-                        sizes="100vw"
-                    />
-                    {slide.wide && (
+                {slide.pictures.map((picture) => (
+                    <picture class:list={["block h-full w-full", picture.className]}>
                         <source
-                            media="(min-width: 1024px) and (min-aspect-ratio: 16/9)"
-                            srcset={slide.wide.srcSet.attribute}
+                            media={PORTRAIT_MEDIA}
+                            srcset={picture.portrait.srcSet.attribute}
                             sizes="100vw"
                         />
-                    )}
-                    <img
-                        src={slide.landscape.src}
-                        srcset={slide.landscape.srcSet.attribute}
-                        sizes="100vw"
-                        width={slide.landscape.attributes.width}
-                        height={slide.landscape.attributes.height}
-                        alt={slide.alt}
-                        class="h-full w-full object-cover"
-                        loading={index === 0 ? "eager" : "lazy"}
-                        fetchpriority={index === 0 ? "high" : "low"}
-                        decoding="async"
-                    />
-                </picture>
+                        {picture.wide && (
+                            <source
+                                media="(min-width: 1024px) and (min-aspect-ratio: 16/9)"
+                                srcset={picture.wide.srcSet.attribute}
+                                sizes="100vw"
+                            />
+                        )}
+                        <img
+                            src={picture.landscape.src}
+                            srcset={picture.landscape.srcSet.attribute}
+                            sizes="100vw"
+                            width={picture.landscape.attributes.width}
+                            height={picture.landscape.attributes.height}
+                            alt={picture.alt}
+                            class="h-full w-full object-cover"
+                            loading={picture.eager ? "eager" : "lazy"}
+                            fetchpriority={picture.eager ? "high" : "low"}
+                            decoding="async"
+                        />
+                    </picture>
+                ))}
 
                 {slide.copy && (
                     <div

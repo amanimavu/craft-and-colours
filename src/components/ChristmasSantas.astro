@@ -1,0 +1,150 @@
+---
+/**
+ * Santas peeking in from the viewport edges as the page is scrolled.
+ *
+ * Fixed to the screen edges (not the hero). Every ~0.8 viewport of scrolling
+ * the next Santa appears — alternating sides, one at a time, with a hold and
+ * a short gap so they keep popping up instead of showing only once. Decorative:
+ * pointer-events-none, aria-hidden, hidden outside December and for reduced
+ * motion. The right one is hidden on phones because the Shop All badge /
+ * mobile bar sit over it.
+ */
+import { Image } from "astro:assets";
+import santaLeft from "../assets/images/christmas/santa-left.png";
+import santaRight from "../assets/images/christmas/santa-right.png";
+---
+
+<div class="christmas-only" data-santas aria-hidden="true">
+    <div class="santa-fixed santa-fixed-left" data-santa="left">
+        <Image
+            src={santaLeft}
+            alt=""
+            widths={[150, 300, 420]}
+            sizes="(min-width: 1024px) 260px, 26vw"
+            loading="eager"
+            class="h-auto w-full"
+        />
+    </div>
+
+    <div class="santa-fixed santa-fixed-right hidden sm:block" data-santa="right">
+        <Image
+            src={santaRight}
+            alt=""
+            widths={[150, 300, 420]}
+            sizes="(min-width: 1024px) 260px, 26vw"
+            loading="eager"
+            class="h-auto w-full"
+        />
+    </div>
+</div>
+
+<style>
+    .santa-fixed {
+        position: fixed;
+        bottom: 0;
+        z-index: 30;
+        width: clamp(120px, 26vw, 260px);
+        pointer-events: none;
+        transition: transform 700ms cubic-bezier(0.33, 1, 0.68, 1);
+    }
+
+    .santa-fixed-left {
+        left: 0;
+        transform: translateX(-105%);
+    }
+
+    .santa-fixed-right {
+        right: 0;
+        transform: translateX(105%);
+    }
+
+    .santa-fixed.is-in {
+        transform: translateX(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .santa-fixed {
+            display: none;
+        }
+    }
+</style>
+
+<script>
+    const layer = document.querySelector<HTMLElement>("[data-santas]");
+
+    if (
+        layer &&
+        getComputedStyle(layer).display !== "none" &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+        const santas = [
+            layer.querySelector<HTMLElement>('[data-santa="left"]'),
+            layer.querySelector<HTMLElement>('[data-santa="right"]'),
+        ];
+
+        // Roughly one peek per screen of scrolling, with a pause in between.
+        const step = () => Math.max(650, window.innerHeight * 0.8);
+        const HOLD_MS = 4000;
+        const RETREAT_MS = 750;
+        const GAP_MS = 900;
+
+        let active = false;
+        let lastEnd = 0;
+        let travelled = 0;
+        let lastY = window.scrollY;
+        let next = 0;
+
+        const canShow = (el: HTMLElement | null): el is HTMLElement =>
+            Boolean(el) && getComputedStyle(el!).display !== "none";
+
+        const nextSanta = () => {
+            for (let i = 0; i < santas.length; i += 1) {
+                const index = (next + i) % santas.length;
+                if (canShow(santas[index])) {
+                    next = (index + 1) % santas.length;
+                    return santas[index];
+                }
+            }
+            return null;
+        };
+
+        const show = (el: HTMLElement) => {
+            active = true;
+            el.classList.add("is-in");
+            window.setTimeout(() => {
+                el.classList.remove("is-in");
+                // Let the retreat transition finish before another can start.
+                window.setTimeout(() => {
+                    active = false;
+                    lastEnd = performance.now();
+                }, RETREAT_MS);
+            }, HOLD_MS);
+        };
+
+        const check = () => {
+            const y = window.scrollY;
+            const delta = y - lastY;
+            lastY = y;
+
+            // Reloads, anchor jumps and scrollbar drags aren't scrolling.
+            if (Math.abs(delta) > window.innerHeight * 2) {
+                travelled = 0;
+                return;
+            }
+
+            travelled += Math.abs(delta);
+            if (travelled < step()) return;
+            // Keep the distance banked while one is on screen, so the next
+            // scroll after it retreats brings the other one straight in.
+            if (active || performance.now() - lastEnd < GAP_MS) return;
+
+            const el = nextSanta();
+            if (!el) return;
+            travelled = 0;
+            show(el);
+        };
+
+        // Cheap enough to run per scroll event; no rAF throttle needed.
+        window.addEventListener("scroll", check, { passive: true });
+    }
+</script>

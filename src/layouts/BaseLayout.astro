@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
 import CartDrawer from '../components/store/CartDrawer';
 import defaultImage from '../assets/images/landing-page-hero-image.png';
+import { isChristmasSeason } from '../lib/season';
 import '../styles/global.css';
 
 interface Props {
@@ -43,13 +44,27 @@ const path = Astro.url.pathname;
 const showMobileBar = !['/cart/', '/checkout/', '/order-confirmation/'].some(
   (prefix) => path.startsWith(prefix),
 );
+
+// Seasonal layer: baked in when the build runs in December, re-checked on
+// every visit by the inline script below.
+const christmas = isChristmasSeason();
 ---
 
 <!doctype html>
-<html lang="en-KE">
+<html lang="en-KE" data-season={christmas ? 'christmas' : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Runs before first paint, so nothing flashes. Same flat UTC+3 as
+      // src/lib/season.ts.
+      (() => {
+        const nairobi = new Date(Date.now() + 3 * 60 * 60 * 1000);
+        const root = document.documentElement;
+        if (nairobi.getUTCMonth() === 11) root.dataset.season = 'christmas';
+        else delete root.dataset.season;
+      })();
+    </script>
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#fbf7ef" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

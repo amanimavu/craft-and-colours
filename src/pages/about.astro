@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { getPage } from "../lib/wordpress";
-import shopImage from "../assets/images/art-and-craft-shop.jpeg";
+import shopImage from "../assets/images/art-and-craft-shop.jpg";
 import modellingClay from "../assets/images/modelling-clay.png";
 import basketOfYarn from "../assets/images/basket-of-yarn.png";
 import craftTable from "../assets/images/craft-table.png";
@@ -62,11 +62,9 @@ const values = [
             class="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-16"
         >
             <div class="overflow-hidden rounded-4xl">
-                <!-- Source is only 365px wide; Astro won't upscale, so swap in
-                     a ~1200px photo to make use of the larger widths. -->
                 <Image
                     src={shopImage}
-                    alt="The Craft & Colours shop, with shelves of art supplies and natural light"
+                    alt="A wall of rainbow-coloured yarn stacked on white shelves under the & Colours neon sign"
                     widths={[365, 546, 800, 1100]}
                     sizes="(min-width: 1280px) 546px, (min-width: 1024px) 44vw, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
                     loading="eager"
