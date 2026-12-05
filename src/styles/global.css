@@ -429,38 +429,6 @@
     display: none;
 }
 
-/* Ornaments hug the outer edges and fade out before the text column, so the
-   same artwork can be reused over content-heavy sections. */
-.christmas-ornaments {
-    -webkit-mask-image: linear-gradient(
-        to right,
-        #000 0,
-        #000 13%,
-        transparent 33%,
-        transparent 67%,
-        #000 87%,
-        #000 100%
-    );
-    mask-image: linear-gradient(
-        to right,
-        #000 0,
-        #000 13%,
-        transparent 33%,
-        transparent 67%,
-        #000 87%,
-        #000 100%
-    );
-}
-
-/* Phones have no side margin to decorate: at `cover` the artwork crops its
-   edges away, and any visible version sits behind the copy. Keep the ornament
-   layer for tablet/desktop; phones still get the Santa peek. */
-@media (width < 640px) {
-    [data-season="christmas"] .christmas-ornaments {
-        display: none;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .marquee-track,
     .drawer-panel,

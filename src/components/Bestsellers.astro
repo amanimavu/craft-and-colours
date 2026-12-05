@@ -1,7 +1,14 @@
 ---
+import { Image } from "astro:assets";
 import Icon from "./ui/Icon.astro";
 import Badge from "./ui/Badge.astro";
 import CmsImage from "./ui/CmsImage.astro";
+import snowflakesLight from "../assets/images/christmas/snowflakes-light.svg";
+import bell from "../assets/images/christmas/bell.png";
+import candyCane from "../assets/images/christmas/candy-cane.png";
+import decoratedTree from "../assets/images/christmas/decorated-tree.png";
+import giftBox from "../assets/images/christmas/gift-box.png";
+import pineSprig from "../assets/images/christmas/pine-sprig.png";
 import { formatCardPrice } from "../lib/format";
 import type { Product } from "../lib/types";
 
@@ -23,6 +30,56 @@ const threshold = new Intl.NumberFormat("en-KE", {
         class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-butter-50 to-transparent sm:h-28"
         aria-hidden="true"
     >
+    </div>
+    <div
+        class="christmas-only pointer-events-none absolute inset-0 z-0 bg-cover bg-center bg-no-repeat drop-shadow-[0_1px_1px_rgba(33,29,25,0.12)]"
+        style={`background-image:url(${snowflakesLight.src})`}
+        aria-hidden="true"
+    >
+    </div>
+    <div class="christmas-only pointer-events-none absolute inset-0 z-20" aria-hidden="true">
+        <div class="absolute inset-0 overflow-hidden">
+            <Image
+                src={bell}
+                alt=""
+                widths={[160, 240, 360]}
+                sizes="(min-width: 1024px) 176px, (min-width: 640px) 144px, 112px"
+                loading="lazy"
+                class="absolute -left-2 top-2 h-auto w-28 drop-shadow-[0_10px_18px_rgba(33,29,25,0.18)] sm:w-36 lg:w-44"
+            />
+            <Image
+                src={candyCane}
+                alt=""
+                widths={[140, 210, 320]}
+                sizes="(min-width: 1024px) 160px, (min-width: 640px) 128px, 96px"
+                loading="lazy"
+                class="absolute -right-2 top-2 h-auto w-24 drop-shadow-[0_10px_18px_rgba(33,29,25,0.18)] sm:w-32 lg:w-40"
+            />
+            <Image
+                src={decoratedTree}
+                alt=""
+                widths={[180, 280, 420]}
+                sizes="(min-width: 1024px) 208px, (min-width: 640px) 176px, 144px"
+                loading="lazy"
+                class="absolute -right-8 top-[34%] hidden h-auto w-36 drop-shadow-[0_10px_18px_rgba(33,29,25,0.18)] sm:w-44 lg:block lg:w-52"
+            />
+        </div>
+        <Image
+            src={pineSprig}
+            alt=""
+            widths={[180, 280, 420]}
+            sizes="(min-width: 1024px) 240px, (min-width: 640px) 208px, 160px"
+            loading="lazy"
+            class="absolute -bottom-20 -left-12 z-10 h-auto w-40 -scale-y-100 sm:w-52 lg:w-60"
+        />
+        <Image
+            src={giftBox}
+            alt=""
+            widths={[160, 240, 360]}
+            sizes="(min-width: 1024px) 192px, (min-width: 640px) 160px, 128px"
+            loading="lazy"
+            class="absolute -bottom-10 left-2 z-20 h-auto w-32 drop-shadow-[0_10px_18px_rgba(33,29,25,0.18)] sm:left-4 sm:w-40 lg:w-48"
+        />
     </div>
     <div class="container-page relative z-10">
         <div

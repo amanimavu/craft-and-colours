@@ -28,7 +28,6 @@ import WorkshopSeats from "../components/WorkshopSeats.astro";
 import ChristmasSantas from "../components/ChristmasSantas.astro";
 import snowflakesCream from "../assets/images/christmas/snowflakes-cream.svg";
 import pineSprig from "../assets/images/christmas/pine-sprig.png";
-import giftBox from "../assets/images/christmas/gift-box.png";
 import { Image, getImage } from "astro:assets";
 import heartPastel from "../assets/images/pastel-chalk-heart.png";
 import paintingVibe from "../assets/images/vibes/painting.png";
@@ -198,7 +197,7 @@ const schema = {
         giftThreshold={DEMO_FREE_GIFT_THRESHOLD / 100}
     />
 
-    <section class="relative bg-olive-700 pb-16 pt-24 text-cream-50 sm:pb-20 sm:pt-28">
+    <section class="relative z-0 overflow-hidden bg-olive-700 pb-16 pt-24 text-cream-50 sm:pb-20 sm:pt-28">
         <div
             class="christmas-only pointer-events-none absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-80"
             style={`background-image:url(${snowflakesCream.src})`}
@@ -206,34 +205,14 @@ const schema = {
         >
         </div>
         <div class="christmas-only pointer-events-none absolute inset-0 z-[1]" aria-hidden="true">
-            <div class="absolute inset-0 overflow-hidden">
-                <Image
-                    src={pineSprig}
-                    alt=""
-                    widths={[180, 280, 420]}
-                    sizes="(min-width: 1024px) 208px, (min-width: 640px) 176px, 144px"
-                    loading="lazy"
-                    class="absolute -bottom-16 -left-10 h-auto w-36 -scale-y-100 sm:w-44 lg:w-52"
-                />
-            </div>
-            <div class="absolute -top-16 right-4 z-20 sm:right-6 lg:right-8">
-                <Image
-                    src={pineSprig}
-                    alt=""
-                    widths={[180, 280, 420]}
-                    sizes="(min-width: 1024px) 192px, (min-width: 640px) 176px, 144px"
-                    loading="lazy"
-                    class="h-auto w-36 -scale-x-100 sm:w-44 lg:w-48"
-                />
-                <Image
-                    src={giftBox}
-                    alt=""
-                    widths={[160, 240, 360]}
-                    sizes="(min-width: 1024px) 128px, (min-width: 640px) 112px, 96px"
-                    loading="lazy"
-                    class="absolute right-1 top-4 h-auto w-24 rotate-3 drop-shadow-[0_12px_20px_rgba(33,29,25,0.22)] sm:right-2 sm:top-5 sm:w-28 lg:right-3 lg:top-6 lg:w-32"
-                />
-            </div>
+            <Image
+                src={pineSprig}
+                alt=""
+                widths={[180, 280, 420]}
+                sizes="(min-width: 1024px) 208px, (min-width: 640px) 176px, 144px"
+                loading="lazy"
+                class="absolute -bottom-16 -right-10 h-auto w-36 rotate-180 sm:w-44 lg:w-52"
+            />
         </div>
         <WavyDivider class="absolute inset-x-0 top-0 text-[#f8f2e8]" flip />
         <div class="container-page relative z-10">
