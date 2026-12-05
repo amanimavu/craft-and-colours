@@ -461,6 +461,8 @@ Gotchas:
 ---
 
 ## 13. Change log
+- **2026-12-03** — **YouTube added to the footer socials.** `https://www.youtube.com/@craftandcolours` with the `simple-icons:youtube` icon; the shared `socials` array in `Footer.astro` covers both the desktop and mobile "Follow" rows, so one entry updates both.
+
 - **2026-12-03** — **"Shop by creative vibe" band reverted to olive.** `bg-cobalt-900` → `bg-olive-700`, and the vibe circles' `ring-offset-cobalt-900` → `ring-offset-olive-700` so the offset doesn't leave a blue halo. Eyebrow stays marigold (passes contrast on olive).
 
 
