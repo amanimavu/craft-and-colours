@@ -3,9 +3,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { getPage } from "../lib/wordpress";
 import shopImage from "../assets/images/art-and-craft-shop.jpg";
-import modellingClay from "../assets/images/modelling-clay.png";
-import basketOfYarn from "../assets/images/basket-of-yarn.png";
-import craftTable from "../assets/images/craft-table.png";
+import shopYarn from "../assets/images/shop/74.jpg";
+import shopPaper from "../assets/images/shop/68.jpg";
+import shopCounter from "../assets/images/shop/38.jpg";
 import { Image } from "astro:assets";
 
 const page = await getPage("about");
@@ -170,22 +170,22 @@ const values = [
 
             <div class="grid grid-cols-2 gap-4">
                 <Image
-                    src={craftTable}
-                    alt="A colourful craft table with paint and paper"
+                    src={shopYarn}
+                    alt="A wall of colourful yarn at Craft & Colours"
                     widths={[400, 640, 900, 1200]}
                     sizes="(min-width: 1280px) 572px, (min-width: 1024px) 45vw, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
-                    class="col-span-2 h-56 w-full rounded-2xl object-cover sm:h-64"
+                    class="col-span-2 h-56 w-full rounded-2xl object-cover object-top sm:h-64"
                 />
                 <Image
-                    src={modellingClay}
-                    alt="Colourful clay models"
+                    src={shopPaper}
+                    alt="Racks of colourful paper pads in the shop"
                     widths={[300, 450, 600]}
                     sizes="(min-width: 1280px) 278px, (min-width: 1024px) 22vw, (min-width: 640px) calc(50vw - 2.5rem), calc(50vw - 1.75rem)"
                     class="h-44 w-full rounded-2xl object-cover sm:h-52"
                 />
                 <Image
-                    src={basketOfYarn}
-                    alt="A basket of colourful yarn and craft supplies"
+                    src={shopCounter}
+                    alt="The Craft & Colours counter and supply shelves"
                     widths={[300, 450, 600]}
                     sizes="(min-width: 1280px) 278px, (min-width: 1024px) 22vw, (min-width: 640px) calc(50vw - 2.5rem), calc(50vw - 1.75rem)"
                     class="h-44 w-full rounded-2xl object-cover sm:h-52"
