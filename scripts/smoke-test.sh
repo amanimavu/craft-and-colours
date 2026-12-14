@@ -34,7 +34,7 @@ say "Smoke test — $BASE"
 say "──────────────────────────────────────────"
 
 # 1. Pages that must exist
-for path in / /shop/ /workshops/ /diy-kits/ /journal/ /contact/ /policies/ /robots.txt /sitemap-index.xml /404.html /favicon.svg; do
+for path in / /shop/ /workshops/ /diy-kits/ /journal/ /contact/ /policies/ /robots.txt /sitemap-index.xml /404.html /favicon/favicon.svg; do
     code="$(status "$BASE$path")"
     if [ "$code" = "200" ]; then ok "GET $path → 200"; else bad "GET $path → $code (expected 200)"; fi
 done
