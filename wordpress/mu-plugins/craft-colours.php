@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Plugin Name: Craft & Colours
+ * Plugin Name: Craft & Colors
  * Description: Headless storefront support for craftandcolors.africa — CORS, security headers, contact/newsletter/RSVP endpoints, workshops and maker-post types, free-gift logic, low-stock widget and static-site rebuild hook.
  * Version: 1.0.0
  * Requires PHP: 8.1
- * Author: Craft & Colours
+ * Author: Craft & Colors
  *
  * Must-use plugins only auto-load top-level files, so this loader pulls in
  * the modules from craft-colours/includes/. See docs/wordpress-setup.md.

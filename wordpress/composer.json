@@ -1,6 +1,6 @@
 {
     "name": "craft-and-colours/wordpress",
-    "description": "Editor support for the Craft & Colours mu-plugin. Dev only: type stubs so Intelephense knows WordPress and WooCommerce. Nothing here is deployed.",
+    "description": "Editor support for the Craft & Colors mu-plugin. Dev only: type stubs so Intelephense knows WordPress and WooCommerce. Nothing here is deployed.",
     "type": "project",
     "license": "proprietary",
     "require": {

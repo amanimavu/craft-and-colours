@@ -13,7 +13,7 @@ const whatsapp = (import.meta.env.PUBLIC_WHATSAPP || "+254700000000").replace(
 
 <BaseLayout
     title="Thank you for your order"
-    description="Your Craft & Colours order has been received."
+    description="Your Craft & Colors order has been received."
     noindex
 >
     <section class="container-page py-16 sm:py-24">
@@ -120,7 +120,7 @@ const whatsapp = (import.meta.env.PUBLIC_WHATSAPP || "+254700000000").replace(
     if (params.get("pay") === "whatsapp" && whatsappStep) {
         const total = params.get("total");
         const orderLabel = order ? `#${order.replace(/^#/, "")}` : "my order";
-        const message = `Hi Craft & Colours! I've just placed order ${orderLabel}${
+        const message = `Hi Craft & Colors! I've just placed order ${orderLabel}${
             total ? ` (${total})` : ""
         }. How do I pay?`;
         const link = document.getElementById(

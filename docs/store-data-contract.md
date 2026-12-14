@@ -60,7 +60,7 @@ total prefilled. The plugin returns the same URL as its redirect when
 **Product page copy:** "Details" = Woo `description` (falls back to
 `short_description`; hidden if both empty). "Good to know" =
 `extensions.craft.good_to_know` (HTML; the product's own _Good to know_ box,
-else the default in Craft & Colours → Settings; hidden if empty). Source:
+else the default in Craft & Colors → Settings; hidden if empty). Source:
 `includes/product-content.php`.
 
 **Names** come back HTML-encoded (`Paint &amp; Sip`); product, category and
@@ -173,7 +173,7 @@ uses those URL parameters.
 ### `GET /announcements` → `string[]`
 
 Read by `getAnnouncements()` in `src/lib/wordpress.ts` for the header ticker.
-Set under **Craft & Colours → Settings**, one per line. An empty list hides the
+Set under **Craft & Colors → Settings**, one per line. An empty list hides the
 ticker. Demo announcements are used only when WordPress is missing or unreachable.
 
 ### `POST /contact`

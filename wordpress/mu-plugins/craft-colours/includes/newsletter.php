@@ -3,7 +3,7 @@
  * POST /wp-json/craft/v1/newsletter — used by src/components/store/NewsletterForm.tsx.
  *
  * Subscribers are stored in {prefix}craft_subscribers and exported from
- * Craft & Colours → Subscribers in wp-admin.
+ * Craft & Colors → Subscribers in wp-admin.
  */
 
 defined('ABSPATH') || exit;

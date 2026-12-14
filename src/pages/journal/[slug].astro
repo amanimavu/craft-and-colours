@@ -35,8 +35,8 @@ const schema = {
   datePublished: post.date,
   dateModified: post.date,
   image: post.image ? absolute(post.image.src) : undefined,
-  author: { '@type': 'Organization', name: 'Craft & Colours' },
-  publisher: { '@type': 'Organization', name: 'Craft & Colours' },
+  author: { '@type': 'Organization', name: 'Craft & Colors' },
+  publisher: { '@type': 'Organization', name: 'Craft & Colors' },
   mainEntityOfPage: absolute(`/journal/${post.slug}/`),
 };
 

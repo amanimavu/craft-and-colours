@@ -96,7 +96,7 @@ at least the checkout pass.
       wp-admin and the seat count drops on the next rebuild.
 - [ ] RSVP on a full session → blocked with the waitlist message.
 - [ ] Newsletter (footer) → success state; subscriber appears in
-      **Craft & Colours → Subscribers**.
+      **Craft & Colors → Subscribers**.
 - [ ] Contact form → success state; message arrives at the shop inbox.
 - [ ] Wishlist: heart toggles, count updates, `/wishlist/` lists items, survives
       reload, removing works.

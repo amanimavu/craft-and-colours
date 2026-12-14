@@ -52,7 +52,7 @@ function craft_handle_contact(WP_REST_Request $request): WP_REST_Response|WP_Err
 
     $sent = wp_mail(
         craft_contact_email(),
-        sprintf('[Craft & Colours] Message from %s', $name),
+        sprintf('[Craft & Colors] Message from %s', $name),
         $body,
         ['Reply-To: ' . $email],
     );

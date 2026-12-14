@@ -1,6 +1,6 @@
 # Testing the WordPress plugin locally
 
-A throwaway WordPress + WooCommerce on your machine, with the Craft & Colours
+A throwaway WordPress + WooCommerce on your machine, with the Craft & Colors
 mu-plugin mounted from this repo. Use it to check the `craft/v1` endpoints and
 to run the Astro site against a real store before touching the live CMS.
 
@@ -62,7 +62,7 @@ wpcli() { docker compose -f wordpress/docker-compose.yml run --rm -T cli wp "$@"
 ## 2. Install WordPress + WooCommerce
 
 ```zsh
-wpcli core install --url=http://localhost:8080 --title="Craft & Colours CMS" \
+wpcli core install --url=http://localhost:8080 --title="Craft & Colors CMS" \
   --admin_user=admin --admin_password=admin \
   --admin_email=admin@craftandcolours.test --skip-email
 
@@ -84,7 +84,7 @@ wpcli plugin list --status=must-use     # craft-colours + local-mailpit
 ```
 
 Log in at <http://localhost:8080/wp-admin> (admin / admin). You should see
-**Workshops**, **Maker posts** and **Craft & Colours** in the menu. Skip
+**Workshops**, **Maker posts** and **Craft & Colors** in the menu. Skip
 WooCommerce's setup wizard if it appears.
 
 ## 3. Seed test data
@@ -163,7 +163,7 @@ API=http://localhost:8080/wp-json
 | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 1   | `curl -s $API/craft/v1/workshops \| jq`                                                                                                              | 2 workshops in the storefront `Workshop` shape. Paid: `isFree: false`, `seatsLeft: 6`, `wooProductId` = ticket ID, `price.price` = `"350000"`. Free: `isFree: true`, `seatsLeft: 2`. |
 | 2   | `curl -s $API/craft/v1/ugc \| jq`                                                                                                                    | 1 post, `handle: "@wanjiru.makes"`, image `src` under `/wp-content/uploads/`.                                                                                                        |
-| 3   | `curl -si -X POST $API/craft/v1/newsletter -H 'Content-Type: application/json' -d '{"email":"a@b.co","source":"curl"}'`                              | `200 {"ok":true}`. Run it again → still 200 (no duplicate error). Appears in **Craft & Colours → Subscribers**.                                                                      |
+| 3   | `curl -si -X POST $API/craft/v1/newsletter -H 'Content-Type: application/json' -d '{"email":"a@b.co","source":"curl"}'`                              | `200 {"ok":true}`. Run it again → still 200 (no duplicate error). Appears in **Craft & Colors → Subscribers**.                                                                      |
 | 4   | Same as 3 with `"email":"nope"`                                                                                                                      | `400`, message “That email doesn’t look right…”                                                                                                                                      |
 | 5   | `curl -si -X POST $API/craft/v1/contact -H 'Content-Type: application/json' -d '{"name":"Test","email":"a@b.co","message":"Do you stock gouache?"}'` | `200`, and the email shows in Mailpit with Reply-To `a@b.co`.                                                                                                                        |
 | 6   | `curl -si -X POST $API/craft/v1/rsvp -H 'Content-Type: application/json' -d "{\"workshop_id\":$FREE,\"name\":\"One\",\"email\":\"one@b.co\"}"`       | `200`, `seats_left: 1`. Two emails in Mailpit (attendee + shop).                                                                                                                     |
@@ -256,7 +256,7 @@ Delete `.env` (or empty both values) to go back to demo data.
 
 Uncomment `CRAFT_GITHUB_REPO` / `CRAFT_GITHUB_TOKEN` (set
 `CRAFT_REBUILD_DELAY` to `60`) in `wordpress/docker-compose.yml`, then
-`up -d` again. Edit any workshop → **Craft & Colours → Settings** shows a
+`up -d` again. Edit any workshop → **Craft & Colors → Settings** shows a
 pending rebuild, and **Rebuild site** in the admin bar sends it now. Without
 the Phase 9 workflow the dispatch still returns `204`, but nothing builds.
 

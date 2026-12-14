@@ -19,7 +19,7 @@ interface Props {
 }
 
 const {
-  title = 'Craft & Colours | Handmade textiles, ceramics and homeware',
+  title = 'Craft & Colors | Handmade textiles, ceramics and homeware',
   description = 'Nairobi’s happiest home for art supplies, haberdashery, DIY kits and weekend workshops at Village Market.',
   image = defaultImage.src,
   noindex = false,
@@ -28,7 +28,7 @@ const {
   schema,
 } = Astro.props;
 
-const siteName = 'Craft & Colours';
+const siteName = 'Craft & Colors';
 // Search results cut off long titles, so a long one drops the suffix.
 const suffixedTitle = `${title} | ${siteName}`;
 const fullTitle =
@@ -67,7 +67,20 @@ const christmas = isChristmasSeason();
     </script>
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#fbf7ef" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="96x96"
+      href="/favicon/favicon-96x96.png"
+    />
+    <link rel="icon" href="/favicon/favicon.ico" sizes="32x32" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/favicon/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
     <link rel="canonical" href={canonical} />
     <Font cssVariable="--font-fraunces" preload={[{ style: 'normal' }]} />
     <Font cssVariable="--font-manrope" preload={[{ style: 'normal' }]} />

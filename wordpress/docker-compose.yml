@@ -1,4 +1,4 @@
-# Local WordPress + WooCommerce for testing the Craft & Colours mu-plugin.
+# Local WordPress + WooCommerce for testing the Craft & Colors mu-plugin.
 # Throwaway stack — not production. Full walkthrough: docs/wordpress-local.md
 #
 #   docker compose -f wordpress/docker-compose.yml up -d           # start

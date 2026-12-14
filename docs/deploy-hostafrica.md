@@ -192,7 +192,7 @@ define('CRAFT_GITHUB_TOKEN', 'github_pat_…'); // fine-grained, this repo only,
 Then in wp-admin click **Rebuild site** in the admin bar and confirm a new run
 appears in the Actions tab. If it does not:
 
-- check **Craft & Colours → Settings** for the last rebuild status/HTTP code;
+- check **Craft & Colors → Settings** for the last rebuild status/HTTP code;
 - confirm the token has `Contents: read and write` and has not expired;
 - confirm the workflow file exists on `master` (dispatches only trigger the
   default branch).

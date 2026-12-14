@@ -515,14 +515,14 @@ function craft_send_rsvp_emails(array $workshop, string $name, string $email): v
             'Plans changed? Just reply to this email so someone else can take your seat.',
             '',
             'See you there,',
-            'Craft & Colours',
+            'Craft & Colors',
         ]),
         ['Reply-To: ' . craft_contact_email()],
     );
 
     wp_mail(
         craft_contact_email(),
-        sprintf('[Craft & Colours] New RSVP: %s', $workshop['title']),
+        sprintf('[Craft & Colors] New RSVP: %s', $workshop['title']),
         sprintf("%s <%s> RSVP'd for %s (%s).\nSeats left: %d", $name, $email, $workshop['title'], $when, max(0, $workshop['seatsLeft'] - 1)),
         ['Reply-To: ' . $email],
     );

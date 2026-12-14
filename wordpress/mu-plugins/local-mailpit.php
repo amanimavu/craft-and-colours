@@ -24,4 +24,4 @@ add_action(
 
 // WordPress defaults to wordpress@localhost, which fails its own email check.
 add_filter('wp_mail_from', static fn () => 'shop@craftandcolours.test');
-add_filter('wp_mail_from_name', static fn () => 'Craft & Colours (local)');
+add_filter('wp_mail_from_name', static fn () => 'Craft & Colors (local)');

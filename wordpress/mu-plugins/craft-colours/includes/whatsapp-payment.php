@@ -54,7 +54,7 @@ function craft_whatsapp_order_link(WC_Order $order): string
     }
 
     $message = sprintf(
-        'Hi Craft & Colours! I\'ve just placed order #%s (%s). How do I pay?',
+        'Hi Craft & Colors! I\'ve just placed order #%s (%s). How do I pay?',
         $order->get_order_number(),
         craft_order_total_label($order),
     );

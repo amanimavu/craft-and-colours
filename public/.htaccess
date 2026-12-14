@@ -1,4 +1,4 @@
-# Craft & Colours — static storefront (Host Africa, Apache / LiteSpeed)
+# Craft & Colors — static storefront (Host Africa, Apache / LiteSpeed)
 #
 # Lives in public/ so Astro copies it into dist/ on every build. Do not edit it
 # on the server: the next deploy overwrites it.

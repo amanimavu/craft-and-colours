@@ -2,7 +2,7 @@
 /**
  * Announcement ticker at the top of every storefront page.
  *
- * Edited under Craft & Colours → Settings, one announcement per line.
+ * Edited under Craft & Colors → Settings, one announcement per line.
  * GET /wp-json/craft/v1/announcements is read at build time by
  * getAnnouncements() in src/lib/wordpress.ts.
  */

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * wp-admin → Craft & Colours: newsletter subscribers (with CSV export),
+ * wp-admin → Craft & Colors: newsletter subscribers (with CSV export),
  * free-gift product setting and storefront rebuild status.
  */
 
@@ -12,9 +12,9 @@ add_action(
     static function (): void {
         $capability = craft_rebuild_capability();
 
-        add_menu_page('Craft & Colours', 'Craft & Colours', $capability, 'craft-colours', 'craft_render_subscribers_page', 'dashicons-art', 58);
+        add_menu_page('Craft & Colors', 'Craft & Colors', $capability, 'craft-colours', 'craft_render_subscribers_page', 'dashicons-art', 58);
         add_submenu_page('craft-colours', 'Newsletter subscribers', 'Subscribers', $capability, 'craft-colours', 'craft_render_subscribers_page');
-        add_submenu_page('craft-colours', 'Craft & Colours settings', 'Settings', $capability, 'craft-colours-settings', 'craft_render_settings_page');
+        add_submenu_page('craft-colours', 'Craft & Colors settings', 'Settings', $capability, 'craft-colours-settings', 'craft_render_settings_page');
     },
 );
 
@@ -140,7 +140,7 @@ function craft_render_settings_page(): void
     $next = wp_next_scheduled(CRAFT_REBUILD_HOOK);
 ?>
     <div class="wrap">
-        <h1>Craft &amp; Colours settings</h1>
+        <h1>Craft &amp; Colors settings</h1>
 
         <form method="post" action="options.php">
             <?php settings_fields('craft_colours'); ?>

@@ -73,7 +73,7 @@ async function wpGet<T>(path: string): Promise<T> {
 }
 
 /**
- * Custom endpoints from the Craft & Colours mu-plugin
+ * Custom endpoints from the Craft & Colors mu-plugin
  * (wordpress/mu-plugins/craft-colours, see docs/store-data-contract.md).
  */
 export async function craftGet<T>(path: string): Promise<T> {

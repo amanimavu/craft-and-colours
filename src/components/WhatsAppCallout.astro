@@ -14,7 +14,7 @@ const { size = 'lg', class: className } = Astro.props;
 
 const whatsapp = import.meta.env.PUBLIC_WHATSAPP || '+254700000000';
 const href = `https://wa.me/${whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
-  'Hi Craft & Colours! I have a question.',
+  'Hi Craft & Colors! I have a question.',
 )}`;
 
 const large = size === 'lg';

@@ -4,7 +4,7 @@
  * Extra product copy for the storefront product page.
  *
  * - "Good to know" box on each product (meta _craft_good_to_know). Left empty,
- *   the site-wide default from Craft & Colours → Settings is used
+ *   the site-wide default from Craft & Colors → Settings is used
  *   (option craft_default_good_to_know).
  * - Exposed on Store API products as `extensions.craft.good_to_know` (HTML),
  *   read by normalizeProduct() in src/lib/woocommerce.ts.
@@ -43,7 +43,7 @@ function craft_render_good_to_know_box(WP_Post $post): void
 {
     wp_nonce_field('craft_good_to_know_save', 'craft_good_to_know_nonce');
 
-    echo '<p class="description">Care, safety and usage tips shown under “Good to know” on the product page. Leave empty to use the default from Craft &amp; Colours → Settings.</p>';
+    echo '<p class="description">Care, safety and usage tips shown under “Good to know” on the product page. Leave empty to use the default from Craft &amp; Colors → Settings.</p>';
 
     // The editor ID must differ from the meta box ID, or TinyMCE attaches to
     // the box itself and the field never reaches the form. wp_editor() IDs

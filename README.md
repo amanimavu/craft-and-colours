@@ -1,4 +1,4 @@
-# Craft & Colours
+# Craft & Colors
 
 Nairobi art, craft and haberdashery shop + workshop space at Village Market.
 Static storefront built with Astro 7, React 19 islands and Tailwind CSS 4,

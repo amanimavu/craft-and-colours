@@ -29,7 +29,7 @@ wp-content/mu-plugins/
 ```
 
 Must-use plugins are always on — there's nothing to activate. Check
-**Plugins → Must-Use** lists "Craft & Colours".
+**Plugins → Must-Use** lists "Craft & Colors".
 
 **Skip `local-mailpit.php`.** It only matters for the local Docker stack (and does nothing outside `WP_ENVIRONMENT_TYPE` `local` if uploaded by mistake).
 
@@ -134,8 +134,8 @@ later, disable this one there.
 | Shop filters      | Create a global attribute under **Products → Attributes** (e.g. Finish) with its terms, and add it to products. Then edit the category under **Products → Categories** and use its **Shop filters** table: show or hide, position, label, and whether shoppers pick one option or many. Attributes added only on a single product can't be filters. Slugs `category`, `fresh`, `sale` and `max` are reserved. Changes go live on the next rebuild. |
 | Workshop ticket   | Simple product, **Virtual**, **Catalog visibility: Hidden**, manage stock on, stock = seats. Then link it in the workshop's **Session details** box.                                                                                                                                                                                                                                                                                               |
 | Product photos    | **Product image** = shop card + first carousel slide. **Product gallery** = the other slides (drag to reorder). Gallery changes only save when you click **Update**. No need to add the main image to the gallery again. Portrait 4:5, ~1200×1500 px, with alt text.                                                                                                                                                                               |
-| Product page text | **Details** = the main _Product description_ editor (or the short description if that's empty). **Good to know** = the _Good to know_ box below it; leave empty to use the default under **Craft & Colours → Settings → Product pages**. Empty sections are hidden.                                                                                                                                                                                |
-| Free gift         | Simple product, regular price **0**, catalog visibility **Hidden**, manage stock on. Select it under **Craft & Colours → Settings**.                                                                                                                                                                                                                                                                                                               |
+| Product page text | **Details** = the main _Product description_ editor (or the short description if that's empty). **Good to know** = the _Good to know_ box below it; leave empty to use the default under **Craft & Colors → Settings → Product pages**. Empty sections are hidden.                                                                                                                                                                                |
+| Free gift         | Simple product, regular price **0**, catalog visibility **Hidden**, manage stock on. Select it under **Craft & Colors → Settings**.                                                                                                                                                                                                                                                                                                               |
 
 ## 8. Plugin features in wp-admin
 
@@ -144,8 +144,8 @@ later, disable this one there.
   _Capacity_. The RSVP box on each meetup lists attendees, with CSV export.
 - **Maker posts:** the home-page wall. Title = handle (`@name`), Excerpt =
   caption, Featured image = photo, Order = position.
-- **Craft & Colours → Subscribers:** newsletter sign-ups, with CSV export.
-- **Craft & Colours → Settings:** header announcements (one per line; empty
+- **Craft & Colors → Subscribers:** newsletter sign-ups, with CSV export.
+- **Craft & Colors → Settings:** header announcements (one per line; empty
   hides the ticker), free-gift product and rebuild status, with
   a **Rebuild now** button (also in the admin bar as **Rebuild site**).
 - **Dashboard → Low stock:** products and tickets at or below the threshold.

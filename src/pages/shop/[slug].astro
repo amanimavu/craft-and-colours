@@ -33,7 +33,7 @@ const related = await getRelatedProducts(product, 4);
 
 // "Details" = WooCommerce product description, or the short description if
 // that's empty. "Good to know" = the product's own CMS box or the CMS default
-// (Craft & Colours → Settings); the demo copy is only for the demo catalogue.
+// (Craft & Colors → Settings); the demo copy is only for the demo catalogue.
 const detailsHtml = stripHtml(product.description)
     ? product.description
     : product.shortDescription;
@@ -82,7 +82,7 @@ const schema = {
     image: product.images.map((image) => absolute(image.src)),
     sku: String(product.id),
     category: product.categories.map((item) => item.name).join(" > "),
-    brand: { "@type": "Brand", name: "Craft & Colours" },
+    brand: { "@type": "Brand", name: "Craft & Colors" },
     offers: {
         "@type": product.variations?.length ? "AggregateOffer" : "Offer",
         priceCurrency: product.prices.currency_code,

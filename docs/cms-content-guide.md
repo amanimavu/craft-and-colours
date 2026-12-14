@@ -1,4 +1,4 @@
-# Craft & Colours CMS content guide
+# Craft & Colors CMS content guide
 
 How to manage products, orders, workshops, journal posts, settings and users in WordPress.
 
@@ -363,9 +363,9 @@ Other pages created under **Pages** do not appear on the storefront. The policie
 
 ## Settings
 
-Most day-to-day settings are under **Craft & Colours → Settings**. Administrators and Shop Managers can open it.
+Most day-to-day settings are under **Craft & Colors → Settings**. Administrators and Shop Managers can open it.
 
-### Craft & Colours menu
+### Craft & Colors menu
 
 | Setting                | What it does                                                                                                                 |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -406,7 +406,7 @@ Only Administrators can open **Settings**. These values are needed for the store
 | Permalinks               | Post name                       | The site cannot read content, and rebuilds fail        |
 | General → WordPress and Site Address | `https://cms.craftandcolors.africa` | Login and the storefront's connection can break |
 
-Also leave the **Plugins → Must-Use** entry named Craft & Colours in place, and keep WP Mail SMTP active. Contact messages, RSVP confirmations and order emails depend on email working.
+Also leave the **Plugins → Must-Use** entry named Craft & Colors in place, and keep WP Mail SMTP active. Contact messages, RSVP confirmations and order emails depend on email working.
 
 ### Settings that need a developer
 
@@ -425,7 +425,7 @@ Give each person their own login, with the lowest role that covers their work. O
 | Role          | Can do                                                                                     | Best for                               |
 | ------------- | ------------------------------------------------------------------------------------------ | -------------------------------------- |
 | Administrator | Everything, including plugins, users and WordPress settings                                | The owner or developer. Keep to 1 or 2 |
-| Shop Manager  | Products, orders, customers, WooCommerce settings, Craft & Colours, posts and pages         | Someone running the shop every day     |
+| Shop Manager  | Products, orders, customers, WooCommerce settings, Craft & Colors, posts and pages         | Someone running the shop every day     |
 | Editor        | Posts, pages, workshops, maker posts and media. **No** products, orders or rebuild button   | Someone writing content only           |
 | Author        | Their own posts and workshops, and uploading images                                        | An occasional writer                   |
 | Customer      | No admin work. WooCommerce uses this role for shoppers with accounts                        | Do not use for staff                   |
@@ -458,7 +458,7 @@ Never share a login or send a password by chat or email. Remove accounts on the 
 
 | Problem                                       | What to check                                                                                                                                                                                         |
 | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| My change is not on the site                  | Wait 20 minutes and refresh the page. Then open **Craft & Colours → Settings** and look at **Storefront rebuild**. Click **Rebuild now** if nothing is pending                                       |
+| My change is not on the site                  | Wait 20 minutes and refresh the page. Then open **Craft & Colors → Settings** and look at **Storefront rebuild**. Click **Rebuild now** if nothing is pending                                       |
 | Rebuild shows "failed"                        | Note the HTTP number and send it to your developer. The GitHub access token may have expired or be incorrect                                                                                         |
 | "Next scheduled" stays in the past            | The scheduled task on the server has stopped. Click **Rebuild now**, then tell your developer                                                                                                        |
 | A rebuild ran but the site did not change     | The build may have failed, and the live site keeps its last good version. Ask your developer to check GitHub Actions                                                                                  |

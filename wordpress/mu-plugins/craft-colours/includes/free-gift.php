@@ -3,7 +3,7 @@
  * Free craft gift: once the cart subtotal (excluding the gift) reaches the
  * threshold, the gift product is added at KES 0; below it, it is removed.
  *
- * - Gift product: chosen under Craft & Colours → Settings (option
+ * - Gift product: chosen under Craft & Colors → Settings (option
  *   craft_free_gift_product_id). Use a simple product, catalog visibility
  *   "Hidden", regular price 0, stock managed.
  * - Threshold (major units): CRAFT_FREE_GIFT_THRESHOLD in wp-config, default
