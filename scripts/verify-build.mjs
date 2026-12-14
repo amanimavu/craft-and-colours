@@ -61,7 +61,7 @@ const REQUIRED_FILES = [
     "robots.txt",
     "sitemap-index.xml",
     "sitemap-0.xml",
-    "favicon.svg",
+    "favicon/favicon.svg",
     ".htaccess",
 ];
 
