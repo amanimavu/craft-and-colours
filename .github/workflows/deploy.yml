@@ -102,7 +102,7 @@ jobs:
         name: Deploy over FTPS
         needs: build
         runs-on: ubuntu-latest
-        timeout-minutes: 15
+        timeout-minutes: 30
         environment:
             name: production
             url: ${{ vars.SITE_URL }}
