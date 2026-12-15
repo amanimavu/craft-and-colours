@@ -10,6 +10,7 @@ import Sticker from "../components/ui/Sticker.astro";
 import Badge from "../components/ui/Badge.astro";
 import WavyDivider from "../components/ui/WavyDivider.astro";
 import heroImage from "../assets/images/landing-page-hero-image.png";
+import squareShareImage from "../assets/images/colorful-artist-supplies-square.png";
 import brushStrokeTexture from "../assets/images/brush-stroke-texture.jpg";
 import mustardYarnDecorator from "../assets/images/mustard-yarn.png";
 import ugcBackground from "../assets/images/ugc_bg.png";
@@ -102,8 +103,8 @@ const schema = {
         "An art, craft and haberdashery shop at Village Market, Nairobi. Supplies, workshops and DIY kits for makers across East Africa.",
     url: Astro.site?.toString() ?? Astro.url.origin,
     image: Astro.site
-        ? new URL(heroImage.src, Astro.site).toString()
-        : heroImage.src,
+        ? new URL(squareShareImage.src, Astro.site).toString()
+        : squareShareImage.src,
     priceRange: "KES 1,000–10,000",
     address: {
         "@type": "PostalAddress",
@@ -118,6 +119,7 @@ const schema = {
 <BaseLayout
     title="Craft & Colors | Art supplies and workshops in Nairobi"
     description="Nairobi’s happiest home for art supplies, haberdashery, DIY kits and weekend workshops at Village Market."
+    image={squareShareImage.src}
     schema={schema}
 >
     <ChristmasSantas />
