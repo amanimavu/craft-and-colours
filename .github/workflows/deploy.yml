@@ -156,8 +156,8 @@ jobs:
                   local-dir: ./dist/
                   server-dir: ${{ vars.FTP_SERVER_DIR }}
                   dangerous-clean-slate: ${{ github.event_name == 'workflow_dispatch' && inputs.clean_deploy }}
-                  log-level: standard
-                  timeout: 60000
+                  log-level: verbose
+                  timeout: 180000
 
     smoke:
         name: Smoke test live site
