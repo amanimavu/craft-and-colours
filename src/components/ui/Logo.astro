@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../../assets/images/craftandcolours-logo.png';
+import LogoSvg from '../../assets/images/craftandcolors-wordmark.svg';
 
 interface Props {
   href?: string;
@@ -22,11 +21,11 @@ const Tag = href ? 'a' : 'span';
   ]}
   aria-label={href ? 'Craft & Colors home' : undefined}
 >
-  <Image
-    src={logo}
-    alt="Craft & Colors"
-    width={336}
-    height={68}
+  <LogoSvg
+    width={555}
+    height={130}
+    role="img"
+    aria-label="Craft & Colors"
     class="h-8 w-auto shrink-0 transition duration-300 ease-bounce group-hover:scale-105 sm:h-9"
   />
 
