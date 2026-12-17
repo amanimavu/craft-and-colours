@@ -1,4 +1,4 @@
-import { defineConfig, fontProviders } from "astro/config";
+import { defineConfig, fontProviders, svgoOptimizer } from "astro/config";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
@@ -39,6 +39,9 @@ function getJournalDates() {
 
 export default defineConfig({
     site,
+    experimental: {
+        svgOptimizer: svgoOptimizer(),
+    },
     trailingSlash: "always",
     integrations: [
         react(),
