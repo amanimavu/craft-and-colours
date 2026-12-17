@@ -15,6 +15,7 @@ const { mobileBarSpace = false } = Astro.props;
 const email =
     import.meta.env.PUBLIC_CONTACT_EMAIL || "hello@craftandcolors.africa";
 const instagram = "https://www.instagram.com/craftandcolours/";
+const threads = "https://www.threads.com/@craftandcolors.ke";
 const facebook = "https://www.facebook.com/craft.colours.ke/";
 const tiktok = "https://www.tiktok.com/@craftandcolours";
 const youtube = "https://www.youtube.com/@craftandcolours";
@@ -22,6 +23,7 @@ const year = new Date().getFullYear();
 
 const socials = [
     { label: "Instagram", href: instagram, icon: "simple-icons:instagram" },
+    { label: "Threads", href: threads, icon: "simple-icons:threads" },
     { label: "Facebook", href: facebook, icon: "simple-icons:facebook" },
     { label: "TikTok", href: tiktok, icon: "simple-icons:tiktok" },
     { label: "YouTube", href: youtube, icon: "simple-icons:youtube" },
