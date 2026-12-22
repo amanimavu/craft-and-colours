@@ -124,20 +124,38 @@ async function fetchOnce(url) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 60_000);
 
+    const preview = (body) =>
+        body.replace(/\s+/g, " ").trim().slice(0, 180) || "<empty response>";
+
     try {
         const response = await fetch(url, {
             headers: { Accept: "application/json" },
             signal: controller.signal,
         });
 
+        const contentType =
+            response.headers.get("content-type") || "unknown content type";
+        const body = await response.text();
+
         if (!response.ok) {
             return {
-                problem: `returned HTTP ${response.status}`,
+                problem:
+                    `returned HTTP ${response.status} (${contentType}); ` +
+                    `body starts with ${JSON.stringify(preview(body))}`,
                 retry: response.status === 429 || response.status >= 500,
             };
         }
 
-        return { data: await response.json() };
+        try {
+            return { data: JSON.parse(body) };
+        } catch {
+            return {
+                problem:
+                    `returned non-JSON content (${contentType}); ` +
+                    `body starts with ${JSON.stringify(preview(body))}`,
+                retry: true,
+            };
+        }
     } catch (error) {
         const reason =
             error?.name === "AbortError"
